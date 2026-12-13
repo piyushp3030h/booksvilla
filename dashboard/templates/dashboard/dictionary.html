@@ -1,0 +1,30 @@
+{% extends 'dashboard/base.html' %} 
+{% load static %} 
+{% block content %}
+<section class='text-center container'>
+    <h2>Student Dictionary</h2>
+    <p>Enter any word to get the phonetics, definition and an example for the word</p>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form}}
+        <input class="btn btn-danger" type="submit" value="Submit">
+    </form><br>
+    <div class="content-section p-0 mt-5">
+    {% if input %}
+        <div class="custom-header">
+            <h2>{{input}}</h2>
+            {% if answer %}
+            <h6>{{answer}}</h6>
+            {% endif %}
+        </div>
+
+        <hr class="p-0 m-0">
+
+        <hr>
+
+    </div>
+    {% else %}
+    <h2>Please, insert some input </h2>
+    {% endif %}
+</section>
+{% endblock content %}
